@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AgriSense – Crop Disease Detection</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+  <!-- ✅ NAVBAR -->
+  <div class="navbar">
+    <div class="nav-left">
+      <span class="logo">🌿 AgriSense</span>
+    </div>
+
+    <div class="nav-right">
+      <select id="languageSelect" onchange="changeLanguage()">
+        <option value="en">🇬🇧 English</option>
+        <option value="hi">🇮🇳 Hindi</option>
+        <option value="ur">🇮🇳 Urdu</option>
+        <option value="bh">🇮🇳 Bhojpuri</option>
+        <option value="gu">🇮🇳 Gujarati</option>
+        <option value="pa">🇮🇳 Punjabi</option>
+        <option value="hr">🇮🇳 Haryanvi</option>
+        <option value="ne">🇮🇳 Assamese</option>
+        <option value="sa">🇮🇳 Sanskrit</option>
+      </select>
+    </div>
+  </div>
+
+  
+  <section class="hero">
+    <h1 class="hero-title">
+      Crop Disease<br/>
+      <span class="green-text">Detection</span>
+    </h1>
+
+    <p class="hero-sub" id="heroText">
+      Upload a photo of your crop leaf and our AI model will identify
+      the disease, confidence level, severity, and give you
+      actionable recommendations.
+    </p>
+  </section>
+
+  
+  <main class="main-container">
+    <div class="card">
+
+      <div class="step-label">Step 1 — Upload Crop Image</div>
+
+      <div class="upload-zone" id="uploadZone" onclick="triggerFileInput()">
+        <img id="previewImg" src="" alt="Uploaded crop"/>
+
+        <div id="uploadPlaceholder">
+          <div class="upload-icon">📷</div>
+          <p class="upload-main-text">Click here to upload image</p>
+          <p class="upload-hint">Supports JPG, PNG · Max 10MB</p>
+        </div>
+      </div>
+
+      <input
+        type="file"
+        id="fileInput"
+        accept="image/*"
+        onchange="handleFileUpload(event)"
+      />
+
+      <div class="step-label" style="margin-top: 1.5rem;">
+        Step 2 — Run Prediction
+      </div>
+
+      <div class="button-row">
+        <button class="btn btn-secondary" onclick="triggerFileInput()">
+          🔄 Change Image
+        </button>
+
+        <button class="btn btn-primary" id="predictBtn" onclick="runPrediction()" disabled>
+          🔬 Predict Disease
+        </button>
+      </div>
+
+      <!-- Loader -->
+      <div class="loader-box" id="loaderBox">
+        <div class="spinner"></div>
+        <p class="loader-text" id="loaderText">Analyzing image...</p>
+      </div>
+
+      <!-- RESULT -->
+      <div class="result-box" id="resultBox">
+
+        <div class="result-header">
+          <span class="result-header-icon">✅</span>
+          <span class="result-header-title">Detection Complete</span>
+        </div>
+
+        <div class="result-body">
+
+          <div class="result-row">
+            <span class="result-label">Disease Detected</span>
+            <span class="result-value big-value" id="diseaseName">—</span>
+          </div>
+
+          <div class="result-row">
+            <span class="result-label">Confidence</span>
+            <span class="result-value" id="confidenceText">—</span>
+          </div>
+
+          <div class="conf-bar-wrap">
+            <div class="conf-bar-bg">
+              <div class="conf-bar-fill" id="confBarFill"></div>
+            </div>
+          </div>
+
+          <!-- ✅ FIXED ALIGNMENT -->
+          <div class="result-row">
+            <span class="result-label">Severity</span>
+            <div class="severity-container">
+              <span class="severity-badge" id="severityBadge">—</span>
+              <p id="urgencyText" class="urgency-text"></p>
+            </div>
+          </div>
+
+          <hr class="divider"/>
+
+          <p class="rec-heading">📋 Recommendations</p>
+          <ul class="rec-list" id="recList"></ul>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  
+  <footer class="footer">
+    <p>AgriSense © 2026 · AI-Based Crop Disease Detection System</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
